@@ -1,42 +1,26 @@
 #include <stdio.h>
-#include <math.h>
+#include <stdlib.h>
 
 int main()
 {
-float a,b,c,discriminant,root1,root2;
-
-//input coefficients
-
-  printf("enter coefficients a,b,c :");
-  scanf("%f%f%f",&a,&b,&c);
-
-  //calculate discriminant
-  discriminant=(b*b)-(4*a*c);
-
-  //determine root types
-  if (discriminant >0){
-
-  printf("\n roots are real and distinct .\n");
-  root1=(-b+sqrt(discriminant))/(2*a);
-  root2=(-b-sqrt(discriminant))/(2*a);
-  printf("root=%.2f\n",root1);
-  printf("root2=%.2f\n,root2");
+  int n=12,i,is_prime =1;
+  if(n<=1){
+  is_prime=0;
+  }
+  else{
+  for (i=2;i<n;i++){
+  if (n%i==0){
+  is_prime=0;}
+  break;
   }
 
-  else if (discriminant==0 ){
-  printf("\n roots are real and equal.\n");
-  root1=(-b/2*a);
-  printf("root1=root2=%.2f\n",root1);
-  }
+  if(is_prime==1){
+  printf("%dis a prime number .\n",n);}
 
   else {
-  printf("\n roots are imaginary .\n ");
-  float realpart=-b/(2*a);
+  printf("%d is not a prime number .\n",n);}
 
-  float imagepart=sqrt(-discriminant)/(2*a);
-  printf("root1=%.2f+%.2fi\n",realpart ,imagepart);
-  printf("root2=%.2f-%.2fi\n",realpart,imagepart );
-  }
 
+    }
     return 0;
 }
